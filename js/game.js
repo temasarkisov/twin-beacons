@@ -1007,7 +1007,7 @@ function recoil(a) { cam.kx -= Math.cos(a) * 2.2; cam.ky -= Math.sin(a) * 2.2; }
 function levelNews(level) {
   const def = state.player.def, i = def.abilities.findIndex(a => a.unlock === level);
   const news = i >= 0 ? [def.abilities[i].name, howTo(i)]
-    : level === UNLOCK.shop ? ['The shop is open', 'Press B to go home and P to buy. You can also buy while you are down']
+    : level === UNLOCK.shop ? ['The shop is open', `${sticksOn() ? 'Tap Home, then Shop' : 'Press B to go home and P to buy'}. You can also buy while you are down`]
     : level === UNLOCK.flask ? ['Flask', `${howTo(5)} It heals you`]
     : level === UNLOCK.talent ? [`Talent: ${def.passive.name}`, 'It always works. Last hits also fill your Swing now']
     : level === UNLOCK.twin ? ['Your Twin', `${howTo(6)} It does your last 5 seconds again`]
@@ -1632,7 +1632,7 @@ function buyProblem(h, id, anywhere) {
   if (it.from && bag.includes(id)) return 'You can have only one of each upgrade.';
   if (bag.length >= 6) return 'All 6 slots are full. Sell something first.';
   if (h.gold < price) return `You need ${Math.ceil(price - h.gold)} more dollars.`;
-  if (!anywhere && !canShop(h)) return 'You can buy only at home. Press B to go home.';
+  if (!anywhere && !canShop(h)) return `You can buy only at home. ${sticksOn() ? 'Tap Home' : 'Press B'} to go there.`;
   return '';
 }
 function buyItem(h, id) {

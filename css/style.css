@@ -15,7 +15,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); c
 h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; } ul { list-style: none; } em { font-style: normal; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 svg { display: block; }
-#game, #fx { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; outline: 0; }
+#game, #fx { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; outline: 0; }
 #fx { pointer-events: none; }
 #game[data-cursor="move"] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M3 3 13 27l3.500-9.500L26 14z' fill='%230f0c0a' stroke='%23e9c46a' stroke-width='2.500' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, crosshair; }
 #game[data-cursor="attack"] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' fill='none' stroke-linecap='round'%3E%3Cg stroke='%230f0c0a' stroke-width='6'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Cpath d='M16 2v8M16 22v8M2 16h8M22 16h8'/%3E%3C/g%3E%3Cg stroke='%23ff5f4c' stroke-width='2.500'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Cpath d='M16 2v8M16 22v8M2 16h8M22 16h8'/%3E%3C/g%3E%3C/svg%3E") 16 16, crosshair; }
@@ -141,7 +141,7 @@ kbd { font: 700 13px/1 var(--body); display: inline-block; padding: 3px 6px 2px;
 .stick i { position: absolute; inset: 40px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #f1e6cc, #a5864a); box-shadow: 0 0 0 3px rgba(15, 12, 10, .7); }
 .stick.attack { left: calc(100vw - 150px); box-shadow: inset 0 0 0 3px rgba(255, 95, 76, .6); } .stick.attack i { background: radial-gradient(circle at 40% 35%, #ffb09a, #b8301f); } .stick.on { opacity: 1; }
 .sticks .abilities { position: absolute; left: 50%; bottom: 228px; width: 262px; margin-left: calc(50vw - 282px); flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
-.sticks .ability .key, .sticks .btn kbd { display: none; } .sticks #offer.small { right: 300px; }
+body:not(.sticks) #homeBtn { display: none; } .sticks .score { pointer-events: auto; cursor: pointer; } .sticks .ability .key, .sticks .btn kbd { display: none; } .sticks #offer.small { right: 300px; }
 /* things that are not open yet */
 .ability.off, .ability.locked .cost { display: none; } .ability.new { --line: #fff; animation: newKey 1s ease-in-out infinite alternate; } @keyframes newKey { to { filter: brightness(1.5); } }
 .pips i.gate { width: 11px; height: 18px; }

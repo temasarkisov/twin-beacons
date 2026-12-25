@@ -103,7 +103,12 @@ function showEnd() {
   refreshLobby(); el.endScreen.scrollTop = 0; el.againBtn.focus({ preventScroll: true });
 }
 
-const begin = () => { if (net.role) startOnline(); else startPlay(); };
+// A phone: the whole screen, on its side. An iPhone cannot do this from a page. There the game becomes full screen from the Home Screen.
+function fillPhone() {
+  if (!lowScreen.matches || document.fullscreenElement || !document.documentElement.requestFullscreen) return;
+  document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape')).catch(() => { /* the game works without it */ });
+}
+const begin = () => { fillPhone(); if (net.role) startOnline(); else startPlay(); };
 press('startBtn', begin, true); press('againBtn', begin, true); press('menuBackBtn', toMenu, true); press('leaveBtn', leaveMatch, true);
 
 /* =====================================================================

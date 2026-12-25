@@ -303,7 +303,7 @@ const COACH = [
   [() => clicksOn() ? 'Right-click an enemy hero. You follow them and attack by yourself. Right-click the road to walk away. Hit one hero.' : `${sticksOn() ? 'Drag the right side to aim, let go to shoot' : 'Hold the left button to aim, let go to shoot'}. Shots at heroes fly straight, so aim where they will be. Hit one.`, p => p.sum.hero > 0],
   [() => `Your first ability is open. ${howTo(0)}`, p => (p.casts || 0) >= 1, 2],
   [() => 'There are three roads. Run through the park between them to help on another road. You are faster there.', p => ui.roads.size >= 2],
-  [() => 'Press <kbd>B</kbd> to go home and <kbd>P</kbd> to buy something.', p => p.items.length >= 1, UNLOCK.shop],
+  [() => (sticksOn() ? 'Tap <b>Home</b>, stand still, then tap <b>Shop</b> to buy something.' : 'Press <kbd>B</kbd> to go home and <kbd>P</kbd> to buy something.'), p => p.items.length >= 1, UNLOCK.shop],
   [() => `${howTo(6)} Your Twin does your last 5 seconds again.`, p => p.twinUsed >= 1, UNLOCK.twin],
   [() => 'Do it again while your Twin is there. You change places, and it explodes.', p => p.swaps >= 1, UNLOCK.twin],
 ];
@@ -398,7 +398,7 @@ function updateShop(at, next) {
     el.shopTitle.textContent = ui.tab === 'home' ? 'Shop' : ui.tab === 'tiger' ? STORE.tiger.name : here && here.kind === 'peddler' ? STORE.peddler.name : STORE.zora.name;
   });
   if (ui.tab !== 'home') { updateGoods(p); return; }
-  set('shopOk', at, v => { el.shopNote.textContent = v ? 'You can buy now. Two parts make one upgrade.' : 'You can buy only at home. Press B to go home.'; el.shopNote.classList.toggle('ok', v); });
+  set('shopOk', at, v => { el.shopNote.textContent = v ? 'You can buy now. Two parts make one upgrade.' : `You can buy only at home. ${sticksOn() ? 'Tap Home' : 'Press B'} to go there.`; el.shopNote.classList.toggle('ok', v); });
   const goal = p.def.build.find(b => !has(p, b));
   set('quick', next ? next + priceOf(p, next).price : goal ? 'wait' + goal + Math.ceil(p.gold / 10) : 'done', () => {
     el.quickBuy.disabled = !next || !at;
@@ -763,8 +763,11 @@ window.addEventListener('keyup', e => {
   if (STEER[e.code]) ui.keys[e.code] = false;
   if (ui.aim >= 0 && slotOf(e.code) === ui.aim && !ui.paused) fireAim();
 });
+// With joysticks there are no keys: a button goes home, and a tap on the score shows the table.
+document.querySelector('.score').addEventListener('click', () => { if (sticksOn() && !state.over) { cache.board = undefined; el.board.hidden = !el.board.hidden; } });
+window.addEventListener('pointerdown', e => { if (sticksOn() && !el.board.hidden && !e.target.closest('.score')) el.board.hidden = true; });
 const press = (id, fn, stay) => el[id].addEventListener('click', () => { sfx('click'); fn(); if (!stay) canvas.focus(); });
 press('shopBtn', () => toggleShop()); press('shopClose', () => toggleShop(false)); press('helpBtn', () => toggleHelp(el.help.hidden)); press('helpClose', () => toggleHelp(false));
-press('menuBtn', () => setPaused(true), true); press('resumeBtn', () => setPaused(false)); press('pauseSettings', openSettings, true); press('settingsBtn', () => { initAudio(); openSettings(); }, true); press('careerBtn', openCareer, true); press('controlBtn', () => setControl(CONTROLS[(CONTROLS.findIndex(c => c[0] === settings.control) + 1) % CONTROLS.length][0]), true);
+press('homeBtn', () => { toggleShop(false); order('home'); }); press('menuBtn', () => setPaused(true), true); press('resumeBtn', () => setPaused(false)); press('pauseSettings', openSettings, true); press('settingsBtn', () => { initAudio(); openSettings(); }, true); press('careerBtn', openCareer, true); press('controlBtn', () => setControl(CONTROLS[(CONTROLS.findIndex(c => c[0] === settings.control) + 1) % CONTROLS.length][0]), true);
 buildHelp(); showSticks();
 el.quickBuy.addEventListener('click', () => { if (el.quickBuy.dataset.id) buy(el.quickBuy.dataset.id); canvas.focus(); });

@@ -4,6 +4,8 @@
    ===================================================================== */
 const settings = Object.assign({ quality: 'auto', music: 0.5, sfx: 0.8, shake: true, flashes: true, instant: false, voice: true, control: 'keys' }, store.get('settings', {}));
 if (!['keys', 'click', 'sticks'].includes(settings.control)) settings.control = 'keys';          // an older version saved 'mouse'
+// A phone or a tablet without a mouse: only the joysticks work there.
+if (matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches) settings.control = 'sticks';
 const audio = { ctx: null, last: {}, kicks: [], muted: store.get('muted', false) === true };
 
 function initAudio() {

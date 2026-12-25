@@ -35,6 +35,7 @@ const store = {
    ===================================================================== */
 const WORLD_W = 6400, WORLD_H = 2800, MID_X = WORLD_W / 2, LANE_MID_Y = WORLD_H / 2;
 const BAND_TOP = 250, BAND_BOTTOM = WORLD_H - 250;   // everybody stays between these lines
+const PHONE_VIEW_H = 720;                    // the same on a phone
 const VIEW_H = 1060;                         // how many world units fit on screen from top to bottom
 const DAWN = 0, DUSK = 1, ROGUE = 2;         // the player is always on the Dawn team; Rogue monsters belong to nobody
 const MAX_LEVEL = 18;

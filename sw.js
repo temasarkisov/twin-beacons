@@ -10,7 +10,7 @@
    ===================================================================== */
 const CACHE = 'twin-beacons';
 const FILES = [
-  './', 'manifest.webmanifest', 'css/style.css',
+  './', 'manifest.webmanifest', 'css/style.css', 'css/mobile.css',
   'fonts/fonts.css', 'fonts/cabin-latin.woff2', 'fonts/cabin-latin-ext.woff2', 'fonts/limelight-latin.woff2', 'fonts/limelight-latin-ext.woff2',
   'fonts/oswald-latin.woff2', 'fonts/oswald-latin-ext.woff2', 'fonts/oswald-cyrillic.woff2',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',

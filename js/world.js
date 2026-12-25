@@ -432,8 +432,9 @@ function resize() {
   if (mr.width) { mm.width = Math.round(mr.width * md); mm.height = Math.round(mr.height * md); }
   startBake();
 }
+const lowScreen = matchMedia('(pointer: coarse) and (max-height: 560px)');          // a phone on its side: the camera is closer, or the heroes are too small
 function zoomView() {
-  view.scale = Math.min(view.ch / VIEW_H, view.cw / 1150) * cam.zoom * (1 + (reducedMotion ? 0 : cam.punch));
+  view.scale = Math.min(view.ch / (lowScreen.matches ? PHONE_VIEW_H : VIEW_H), view.cw / 1150) * cam.zoom * (1 + (reducedMotion ? 0 : cam.punch));
   view.w = view.cw / view.scale; view.h = view.ch / view.scale;
 }
 

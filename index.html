@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Twin Beacons</title>
 <meta name="description" content="Twin Beacons is an occult-noir battle-arena game (MOBA) for the browser. The place is the Midnight Apple, a New York of the 1930s where magic is real. Pick one of nine heroes and fight with your Twin, a ghost that repeats your last 5 seconds. 1v1, 3v3, 5v5, a fast mode and a survival mode.">
 <meta name="theme-color" content="#0f0c0a">
@@ -10,7 +10,8 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/style.css?v=14">
+<link rel="stylesheet" href="css/mobile.css?v=14">
 </head>
 <body>
 
@@ -38,6 +39,7 @@
 
   <div class="topRight">
     <span class="gold" title="Your dollars"><i class="coin"></i><b id="gold">0</b></span>
+    <button id="homeBtn" class="btn" type="button">Home</button>
     <button id="shopBtn" class="btn" type="button">Shop <kbd>P</kbd></button>
     <button id="helpBtn" class="btn" type="button">Keys</button>
     <button id="menuBtn" class="btn" type="button">Menu <kbd>Esc</kbd></button>
@@ -150,28 +152,30 @@
   </div>
 </section>
 
+<div id="turn"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="14" y="4" width="20" height="40" rx="4"/><path d="M21 39h6"/></svg><b>Turn your phone</b><p>The Midnight Apple is wide. Hold the phone on its side to play.</p></div>
+
 <div id="settings" class="cover" hidden></div>
 <div id="career" class="cover" hidden></div>
 
-<script src="js/data.js?v=13"></script>
-<script src="js/game.js?v=13"></script>
-<script src="js/twin.js?v=13"></script>
-<script src="js/street.js?v=13"></script>
-<script src="js/park.js?v=13"></script>
-<script src="js/bots.js?v=13"></script>
-<script src="js/orders.js?v=13"></script>
-<script src="js/audio.js?v=13"></script>
-<script src="js/post.js?v=13"></script>
-<script src="js/world.js?v=13"></script>
-<script src="js/units.js?v=13"></script>
-<script src="js/juice.js?v=13"></script>
-<script src="js/forest.js?v=13"></script>
-<script src="js/portraits.js?v=13"></script>
-<script src="js/ui.js?v=13"></script>
-<script src="js/relay.js?v=13"></script>
-<script src="js/net.js?v=13"></script>
-<script src="js/lag.js?v=13"></script>
-<script src="js/pwa.js?v=13"></script>
-<script src="js/main.js?v=13"></script>
+<script src="js/data.js?v=14"></script>
+<script src="js/game.js?v=14"></script>
+<script src="js/twin.js?v=14"></script>
+<script src="js/street.js?v=14"></script>
+<script src="js/park.js?v=14"></script>
+<script src="js/bots.js?v=14"></script>
+<script src="js/orders.js?v=14"></script>
+<script src="js/audio.js?v=14"></script>
+<script src="js/post.js?v=14"></script>
+<script src="js/world.js?v=14"></script>
+<script src="js/units.js?v=14"></script>
+<script src="js/juice.js?v=14"></script>
+<script src="js/forest.js?v=14"></script>
+<script src="js/portraits.js?v=14"></script>
+<script src="js/ui.js?v=14"></script>
+<script src="js/relay.js?v=14"></script>
+<script src="js/net.js?v=14"></script>
+<script src="js/lag.js?v=14"></script>
+<script src="js/pwa.js?v=14"></script>
+<script src="js/main.js?v=14"></script>
 </body>
 </html>

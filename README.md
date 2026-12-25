@@ -14,6 +14,8 @@ Download the project and open `index.html` in a browser. There is nothing to ins
 
 You need a keyboard and a mouse or trackpad. You can walk with W A S D, with the right mouse button, or with two joysticks on the screen. The game works without internet too. Only playing with friends needs it.
 
+On a phone, hold it on its side. The left thumb walks, the right thumb aims and attacks, and the abilities stand around it. The **Home** button takes you home, and a tap on the score shows the score table. On an iPhone, add the game to the Home Screen to play without the bars of the browser.
+
 If the game runs slowly, open **Settings** and choose a lower graphics quality. "Auto" does this for you.
 
 ## Install it as an app
@@ -230,6 +232,7 @@ Plain JavaScript, no build step and no libraries. The files load in this order:
 | `js/pwa.js` | The game as an app: the Install button |
 | `js/main.js` | Starting and ending a match, the main loop |
 | `css/style.css` | The look of the menus and panels |
+| `css/mobile.css` | Other places and sizes for a phone. Nothing in it changes the game on a computer |
 | `sw.js` | Saves a copy of the game, so it opens without internet |
 | `manifest.webmanifest` | Name, icon and window of the installed app |
 | `server/` | How to make an own server for faster matches with friends. The game works without it too |

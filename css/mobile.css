@@ -1,0 +1,66 @@
+/* =====================================================================
+   The game on a phone. Only the places and sizes change here, the pages are the same as on a computer.
+   A phone: you play with a finger, and the screen is low. The phone lies on its side. If it stands, #turn asks to turn it.
+   ===================================================================== */
+#turn { display: none; }
+@media (pointer: coarse) and (max-width: 560px) and (orientation: portrait) {
+  #turn { position: fixed; inset: 0; z-index: 90; display: grid; align-content: center; justify-items: center; gap: 16px; padding: 30px; text-align: center; background: #0f0c0a; }
+  #turn svg { width: 92px; height: 92px; color: var(--brass); animation: turnIt 2.6s ease-in-out infinite; } #turn b { font: 400 34px/1.1 var(--sign); color: #fbf2dd; } #turn p { color: var(--soft); font-size: 17px; max-width: 300px; }
+  @keyframes turnIt { 0%, 25% { transform: none; } 60%, 100% { transform: rotate(-90deg); } }
+}
+
+@media (pointer: coarse) and (max-height: 560px) and (orientation: landscape) {
+  /* The round corners and the camera of the phone. */
+  :root { --sl: max(12px, env(safe-area-inset-left)); --sr: max(12px, env(safe-area-inset-right)); --sb: max(8px, env(safe-area-inset-bottom)); }
+  button, a, input { touch-action: manipulation; }
+  .btn { padding: 9px 12px 8px; font-size: 14px; } .btn kbd, #gadgetKey, .skills kbd { display: none; }
+
+  /* ---------- menu ---------- */
+  #startScreen { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px; height: 100%; min-height: 0; padding: 8px var(--sr) var(--sb) var(--sl); overflow: hidden; }
+  .menuTop { align-items: center; } .logo h1 { font-size: 27px; } .logo p { display: none; } .menuTools { gap: 7px; } .rep { padding: 4px 11px 5px; } #installBtn, #controlBtn { display: none; }
+  .menuMain { grid-template-columns: minmax(0, 1.25fr) minmax(0, .62fr) minmax(0, 1.1fr); gap: 14px; align-items: stretch; }
+  .setup, .dossier { overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; }
+  .setup h2 { font-size: 13px; margin: 6px 0 4px; } .setup .small { display: none; } #lobby .small { display: block; font-size: 12.5px; } #lobbyNote { min-height: 0; }
+  .pills { gap: 5px; } .pill { min-height: 36px; padding: 7px 11px 6px; font-size: 14px; } .icons .pill, .swatches .pill { min-width: 42px; justify-content: center; }
+  .stage .frame { width: min(100%, 37vh); } .plateName { margin-top: -30px; padding: 5px 14px; } .plateName b { font-size: 21px; } .plateName span { font-size: 12.5px; }
+  .tags span { font-size: 12px; } .blurb { font-size: 13.5px; margin: 5px 0; } .dossier .bars { display: none; } .skills { gap: 5px; margin-top: 6px; } .skills .ic { width: 30px; height: 30px; padding: 5px; } .skills .ic svg { width: 20px; height: 20px; } .skills b { font-size: 13.5px; } .skills em, .skills p { font-size: 12.5px; }
+  .menuBottom { align-items: stretch; gap: 10px; } .heroStrip { flex: 1; min-width: 0; gap: 6px; overflow-x: auto; scrollbar-width: none; } .heroTab { flex: 1 0 50px; width: auto; max-width: 74px; padding-bottom: 3px; border-bottom-width: 3px; } .heroTab b { font-size: 12px; margin-top: 2px; } .heroTab .portraitSvg { aspect-ratio: 1.35; }
+  .startCol, .startCol:not(#x) { display: flex; gap: 8px; } .startCol .btn.wide { width: auto; white-space: normal; max-width: 92px; line-height: 1.15; } .startCol .primary.big { min-width: 0; padding: 10px 20px; font-size: 19px; --c: 12px; }
+
+  /* ---------- match ---------- */
+  .topLeft { left: var(--sl); top: 8px; width: 164px; } #minimap { height: 74px; } #happenings { margin-top: 5px; gap: 3px; } #happenings span { font-size: 11.5px; padding: 1px 6px; } #happenings svg { width: 13px; height: 13px; }
+  #coach { margin-top: 6px; padding: 6px 10px; width: 190px; } #coach p { font-size: 12.5px; line-height: 1.3; } #coach small { font-size: 11px; } #feed { font-size: 12px; } #feed > :nth-child(n+3) { display: none; }
+  .topMid { top: 6px; gap: 4px; } .score { padding: 2px 4px; --c: 9px; } .side { padding: 0 6px; gap: 7px; } .side b { font-size: 18px; min-width: 15px; } .clock { font-size: 14px; padding: 3px 8px 2px; min-width: 54px; } .pips { gap: 3px; } .pips i { width: 6px; height: 10px; } .pips i.big, .pips i.gate { width: 9px; height: 12px; } .roster { display: none; } .event { font-size: 12px; }
+  .topRight { right: var(--sr); top: 6px; gap: 6px; } .gold { padding: 4px 9px 3px 7px; } .gold b { font-size: 16px; min-width: 30px; } #modRow { right: var(--sr); top: 50px; } .modIcon { width: 26px; height: 26px; } .modIcon svg { width: 16px; height: 16px; }
+  .bottombar { left: 0; right: 0; width: max-content; margin: 0 auto; transform: none; bottom: var(--sb); padding: 5px 12px 5px 8px; gap: 9px; --c: 10px; } .face { width: 44px; height: 44px; } .lvl { font-size: 13px; min-width: 22px; padding: 2px 4px; left: -5px; bottom: -4px; } .core { width: 150px; } .heroName, #tape { display: none; } .bar { height: 16px; margin-top: 2px; } .bar span { font-size: 11.5px; } .bar.mana { height: 13px; } .bar.mana span { font-size: 11px; } .buffs { left: 0; } .buffs span { font-size: 11px; padding: 1px 6px; }
+  .bottombar .items, .bottombar .items.arts { display: none; } #hud:has(#shop:not([hidden])) .bottombar .items:not([hidden]) { display: grid; grid-template-columns: repeat(6, 38px); gap: 5px; } .slot { width: 38px; height: 38px; } .slot svg { inset: 7px; } #hud:has(#shop:not([hidden])) .bottombar .items.arts:not([hidden]) { grid-template-columns: 38px 38px; }
+  /* thumbs: the left one walks, the right one attacks. The abilities stand around the right thumb. */
+  .stick { width: 104px; height: 104px; margin: 0; left: calc(var(--sl) + 34px); top: auto; bottom: 34px; } .stick i { inset: 28px; } .stick.attack { left: auto; right: calc(var(--sr) + 30px); } .stick.on { margin: -52px 0 0 -52px; }
+  .sticks .abilities { position: fixed; inset: auto 0 0 auto; width: 0; height: 0; margin: 0; display: block; }
+  .sticks .ability { position: absolute; width: 50px; height: 50px; margin: 0 !important; right: calc(var(--sr) + var(--x)); bottom: var(--y); } .sticks .ability .ic { inset: 11px; } .ability .num { font-size: 18px; } .ability .cost { font-size: 11px; right: 4px; bottom: 2px; }
+  .sticks .ability:nth-child(2) { --x: 146px; --y: 34px; } .sticks .ability:nth-child(3) { --x: 136px; --y: 94px; } .sticks .ability:nth-child(4) { --x: 88px; --y: 138px; } .sticks .ability:nth-child(5) { --x: 24px; --y: 146px; width: 56px; height: 56px; }
+  .sticks .ability.gadget:nth-child(6) { --x: 196px; --y: 98px; width: 42px; height: 42px; } .sticks .ability.gadget:nth-child(7) { --x: 148px; --y: 150px; width: 42px; height: 42px; } .sticks .ability.twinKey { --x: 204px; --y: 32px; width: 54px; height: 54px; }
+  /* messages stay in the middle, away from the thumbs */
+  #toast { bottom: 74px; max-width: 42vw; font-size: 14px; padding: 6px 14px 5px; } #hud:has(#shop:not([hidden])) #toast { left: 50%; transform: translate(-50%, 0); max-width: 60vw; }
+  #announce { top: 24%; } #announce strong { font-size: 30px; } #announce span { font-size: 13.5px; margin-top: 5px; padding: 3px 12px; } #announce.small { top: 22%; } #announce.small strong { font-size: 24px; } #announce.small span { font-size: 13px; }
+  #flow { top: 52px; right: calc(var(--sr) + 40px); width: 170px; } #flow strong { font-size: 21px; } #flow i { width: 120px; height: 6px; margin: 4px 0 4px auto; } #flow span { font-size: 12px; } #deathBanner strong { font-size: 40px; } #deathBanner span { font-size: 14px; margin-top: 6px; }
+  #delay { left: calc(var(--sl) + 176px); bottom: auto; top: 12px; max-width: 110px; font-size: 11px; }
+
+  /* ---------- windows ---------- */
+  #shop, #help, .panel { left: var(--sl); right: var(--sr); top: 6px; width: auto; max-width: 700px; margin: 0 auto; max-height: calc(100dvh - 66px); padding: 9px 14px; } .panelHead .btn { min-height: 38px; } .info { min-height: 0; }
+  /* shop: the things on the left side, what they do on the right side */
+  #shop:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); gap: 4px 12px; overflow: hidden; } .panelHead, #shopNote { grid-column: 1/-1; } #shopNote { margin: 0; font-size: 13px; }
+  #shopHome, #shopGoods { grid-column: 1; grid-row: 3; overflow-y: auto; scrollbar-width: none; margin: 0; align-content: start; } #shopInfo { grid-column: 2; grid-row: 3; position: static; margin: 0; padding: 0 0 6px; overflow-y: auto; border: 0; font-size: 13px; } .tiles, .tiles.goods, .tiles.goods.market { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tile { min-height: 52px; }
+  .vs, .vs.n5 { gap: 10px; } .vs > strong, .n5 > strong { font-size: 40px; } .vsSide, .n5 .vsSide { gap: 6px; } .vsCard { width: 104px; } .n1 .vsCard { width: 150px; } .n5 .vsCard { width: calc((100vw - 170px) / 10); } .n5 .vsCard b { font-size: 13px; } .n5 .vsCard span { display: none; }
+  #board { top: 50%; padding: 10px 12px; max-height: calc(100dvh - 16px); overflow: auto; } .score2 { font-size: 12px; } .topRight .btn { min-height: 38px; padding: 8px 10px 7px; } .topRight #helpBtn { display: none; }
+  #board .score2 :is(th, td):nth-child(n+5):not(:nth-child(7)) { display: none; }          /* only the most important columns */
+  .cover { padding: 8px; } .box { max-height: calc(100dvh - 16px); overflow-y: auto; padding: 14px 20px; }
+  #offer { gap: 2px; padding: 8px; } #offer h2 { font-size: 26px; } #offer > p { display: none; } #offerCards { gap: 10px; margin-top: 10px; } .modCard { width: 200px; min-height: 0; padding: 14px 14px 12px; --c: 14px; gap: 3px; } .modCard .ic { width: 46px; height: 46px; margin: 0; } .modCard .ic svg { width: 38px; height: 38px; } .modCard b { font-size: 18px; } .modCard p { font-size: 13.5px; } .modCard kbd { display: none; }
+  #offer.small, .sticks #offer.small { inset: 92px auto auto calc(var(--sl) + 176px); } #offer.small #offerCards { flex-direction: row; gap: 6px; } #offer.small .modCard { width: 128px; padding: 7px 9px; grid-template-columns: 1fr; } #offer.small .modCard .ic { display: none; } #offer.small .modCard b { font-size: 14px; } #offer.small .modCard p { font-size: 11.5px; line-height: 1.22; }
+  .endGrid { grid-template-columns: minmax(0, 1fr) 210px; gap: 18px; padding: 12px var(--sr) var(--sb) var(--sl); align-items: start; } #endTitle { font-size: 44px; } .lede { font-size: 14px; margin: 5px 0 8px; } .endRight .frame { width: 112px; margin: 4px; } .grade { right: -26px; padding: 4px 9px 5px; } .grade b { font-size: 32px; } .grade small { font-size: 11px; }
+}
+/* the smallest phones */
+@media (pointer: coarse) and (max-height: 560px) and (max-width: 740px) and (orientation: landscape) {
+  .pips { display: none; } .topMid { left: 44%; } .bottombar { right: 120px; } .core { width: 128px; } .gold b { min-width: 0; } #offer .modCard { width: 188px; }
+  .heroTab { flex-basis: 42px; } .startCol .btn.wide { max-width: 74px; padding: 6px 8px; font-size: 13px; } .startCol .primary.big { padding: 8px 14px; font-size: 17px; }
+}
